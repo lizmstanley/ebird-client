@@ -1,0 +1,43 @@
+{
+  "name": "@lizmstanley/ebird-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript client for the eBird API, for non-commercial use",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": "github:lizmstanley/ebird-client",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "compile": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc",
+    "test": "node --test 'test/**/*.test.ts'",
+    "live": "node scripts/live-ebird.ts"
+  },
+  "dependencies": {
+    "@lizmstanley/birding-schema": "github:lizmstanley/birding-schema#v0.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0"
+  }
+}
