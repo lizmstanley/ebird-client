@@ -1,7 +1,7 @@
 import { createEbirdClient, type EbirdCircle } from '../src/index.ts';
 
-// Downtown Minneapolis.
-const AREA: EbirdCircle = { kind: 'circle', lat: 44.98, lng: -93.27, radiusKm: 12 };
+// The Old Cedar Avenue Bridge in Bloomington, Minnesota.
+const AREA: EbirdCircle = { kind: 'circle', lat: 44.83, lng: -93.2412, radiusKm: 12 };
 const SPECIES = 'bkcchi';
 
 const client = createEbirdClient({ use: 'noncommercial', apiKey: process.env.EBIRD_API_KEY ?? '' });

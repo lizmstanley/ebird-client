@@ -18,7 +18,7 @@ import {
 } from '../src/index.ts';
 
 const KEY = 'secretkey123';
-const CIRCLE: EbirdCircle = { kind: 'circle', lat: 44.9778, lng: -93.2651, radiusKm: 12 };
+const CIRCLE: EbirdCircle = { kind: 'circle', lat: 44.8299, lng: -93.2412, radiusKm: 12 };
 const HENNEPIN: EbirdArea = { kind: 'region', region: 'US-MN-053' };
 const WEEK = { backDays: 7 };
 const REPORT = {
@@ -28,8 +28,8 @@ const REPORT = {
   locId: 'L1',
   locName: 'Example Marsh',
   obsDt: '2026-12-05 09:30',
-  lat: 44.98,
-  lng: -93.27,
+  lat: 44.83,
+  lng: -93.24,
   subId: 'S1',
   locationPrivate: false,
 };
@@ -91,7 +91,7 @@ test('a key a header cannot carry is refused before any request', () => {
 test('hotspots are asked for by circle or region', async () => {
   assert.deepEqual(await askedFor((client) => client.hotspots(CIRCLE)), {
     path: '/v2/ref/hotspot/geo',
-    query: { lat: '44.9778', lng: '-93.2651', dist: '12.00', fmt: 'json' },
+    query: { lat: '44.8299', lng: '-93.2412', dist: '12.00', fmt: 'json' },
   });
   assert.deepEqual(await askedFor((client) => client.hotspots({ kind: 'region', region: 'US-MN-053' })), {
     path: '/v2/ref/hotspot/US-MN-053',
