@@ -17,7 +17,7 @@ import { createEbirdClient, EBIRD_CREDIT } from '@lizmstanley/ebird-client';
 
 const ebird = createEbirdClient({ use: 'noncommercial', apiKey });
 const sightings = await ebird.recentSightings(
-  { kind: 'circle', lat: 44.98, lng: -93.27, radiusKm: 12 },
+  { kind: 'circle', lat: 44.83, lng: -93.2412, radiusKm: 12 },
   { backDays: 7 },
 );
 ```
