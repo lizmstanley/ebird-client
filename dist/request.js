@@ -13,7 +13,9 @@ export async function askJson(url, { headers, fetch = globalThis.fetch, timeoutM
     }, timeoutMs);
     let text;
     try {
-        const response = await fetch(url, { headers, signal: abort.signal });
+        // Following a redirect could hand the key to another server.
+        // Workers with a compatibility date before 2026-12-22 refuse 'error'.
+        const response = await fetch(url, { headers, redirect: 'manual', signal: abort.signal });
         // An error's body goes unread, so one that stalls cannot hide the status.
         if (response.status !== 200) {
             return { kind: 'error status', status: response.status };

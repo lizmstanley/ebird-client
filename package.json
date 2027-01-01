@@ -1,6 +1,6 @@
 {
   "name": "@lizmstanley/ebird-client",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "TypeScript client for the eBird API, for non-commercial use",
   "license": "PolyForm-Noncommercial-1.0.0",

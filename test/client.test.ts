@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { test } from 'node:test';
 import {
   EbirdCommercialUseError,
@@ -248,6 +251,32 @@ test('an unread answer is let go', async () => {
   const { client, sent } = answering([], 503);
   await assert.rejects(client.hotspots(CIRCLE), EbirdStatusError);
   assert.equal(sent[0]?.init.signal?.aborted, true);
+});
+
+test('the key never follows a redirect to another server', async () => {
+  const keysSeen: unknown[] = [];
+  const other = createServer((request, response) => {
+    keysSeen.push(request.headers['x-ebirdapitoken']);
+    response.end('[]');
+  }).listen(0, '127.0.0.1');
+  await once(other, 'listening');
+  const redirecting = createServer((_request, response) => {
+    response.writeHead(302, { location: `http://127.0.0.1:${String((other.address() as AddressInfo).port)}/` }).end();
+  }).listen(0, '127.0.0.1');
+  await once(redirecting, 'listening');
+  const address = `http://127.0.0.1:${String((redirecting.address() as AddressInfo).port)}/`;
+  try {
+    const client = createEbirdClient({
+      use: 'noncommercial',
+      apiKey: KEY,
+      fetch: (_input, init) => globalThis.fetch(address, init),
+    });
+    await assert.rejects(client.hotspots(CIRCLE), (err) => err instanceof EbirdStatusError && err.status === 302);
+    assert.deepEqual(keysSeen, []);
+  } finally {
+    redirecting.close();
+    other.close();
+  }
 });
 
 test('one record it cannot read does not cost the rest', async () => {
