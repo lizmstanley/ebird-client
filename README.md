@@ -9,7 +9,7 @@ For non-commercial use. Not affiliated with or endorsed by eBird or the Cornell 
 Install a release from GitHub. It is not on npm. npm 12 and later block packages from GitHub, so first put `allow-git=all` in your app's `.npmrc`. `all` is needed because this package gets its record types from GitHub too.
 
 ```sh
-npm install github:lizmstanley/ebird-client#v0.1.0
+npm install github:lizmstanley/ebird-client#v0.1.1
 ```
 
 ```ts
@@ -41,6 +41,7 @@ An area is a circle of up to 50 km, a region code such as `US-MN-053`, or, for r
 - **Hotspot reports are not lost.** eBird sends only the newest report of each species, so a report from a yard can hide one from a hotspot. The client asks eBird for hotspot reports only, instead of dropping the rest afterward. With named locations it asks for the places you named.
 - **Each failure has its own error type:** key rejected, too many requests, not reachable, another status, or an answer it cannot read. No error holds the key, a location, or the request address.
 - **One odd record does not cost the rest.** A record it cannot read is skipped. When it can read none, that is an error.
+- **Redirects are not followed,** so a request cannot carry your key to another server. React Native's built-in `fetch` ignores that setting and follows them. Expo's `fetch`, the default since SDK 56, obeys it.
 - **Nothing is saved.** Your app keeps the key and any copies of the data.
 
 ## eBird's terms
